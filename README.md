@@ -1,4 +1,4 @@
-# K1 Skate: Reference-Free Humanoid Skateboarding via Termination-Shaped RL
+# Reference-Free Humanoid Skateboarding with the Booster K1
 
 A Booster K1 humanoid learns to ride and propel a passive four-wheel board
 in simulation (MuJoCo-Warp / [mjlab](https://github.com/mujocolab/mjlab)),
@@ -427,7 +427,7 @@ In order of expected value (details in
 
 ## Citation
 
-If you build on this work, please cite:
+If this repository is useful for your work, please consider citing the paper:
 
 ```bibtex
 @inproceedings{soenessardien2026k1skate,
@@ -438,9 +438,8 @@ If you build on this work, please cite:
 }
 ```
 
-MSc thesis: G. Soenessardien, *Reference-Free Humanoid Skateboarding via
-Termination-Shaped Reinforcement Learning*, MSc Artificial Intelligence,
-Vrije Universiteit Amsterdam, 2026.
+The work was carried out as an MSc Artificial Intelligence thesis project at
+Vrije Universiteit Amsterdam (2026).
 
 ## Third-party components
 
