@@ -1,0 +1,15 @@
+seed,actual_duration_s,max_board_xy_distance_m,net_board_xy_distance_m,board_xy_path_length_m,any_foot_on_board_rate,final_any_foot_on_board,termination_step,full_360s_survivor,selected
+0,23.64,1.730,1.660,2.131,0.934,true,1183,false,false
+1,57.62,2.373,2.370,3.112,0.930,true,2882,false,false
+2,11.44,1.732,1.662,1.919,0.908,true,573,false,false
+3,10.56,1.463,1.406,1.601,0.928,true,529,false,false
+4,3.56,2.192,2.180,2.252,0.888,true,179,false,false
+5,10.38,1.568,1.556,1.710,0.915,true,520,false,false
+6,360.00,1.093,0.857,4.657,0.920,true,,true,false
+7,1.58,0.943,0.943,0.969,0.762,true,80,false,false
+8,77.22,1.864,1.863,2.606,0.937,false,3862,false,false
+9,360.00,2.747,2.746,7.022,0.914,true,,true,true
+10,360.00,1.753,1.750,6.010,0.909,true,,true,false
+11,76.34,2.527,2.527,3.378,0.917,true,3818,false,false
+12,81.10,2.014,2.013,3.082,0.920,false,4056,false,false
+13,17.42,1.732,1.630,1.985,0.909,true,872,false,false

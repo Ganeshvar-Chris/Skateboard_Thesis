@@ -1,0 +1,82 @@
+{
+  "lookat_xyz_m": [
+    1.4259628057479858,
+    0.0745885968208313,
+    0.3499999940395355
+  ],
+  "distance_m": 10.124212808341996,
+  "azimuth_deg": 135.0,
+  "elevation_deg": -35.0,
+  "vertical_fov_deg": 42.0,
+  "width_px": 2400,
+  "height_px": 1350,
+  "static_camera": true,
+  "view_name": "oblique_left",
+  "frame_interval_s": 60.0,
+  "frame_indices": [
+    0,
+    3000,
+    6001,
+    9000,
+    12000,
+    15000,
+    18000
+  ],
+  "snapshot_spacing_m": 0.45,
+  "max_spatial_snapshots": 18,
+  "snapshot_indices": [
+    0,
+    48,
+    75,
+    100,
+    126,
+    6825,
+    18000
+  ],
+  "snapshot_contact_rule": "at least one foot has measured board contact",
+  "snapshot_left_foot_on_board": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "snapshot_right_foot_on_board": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "timeline_strip": true,
+  "timeline_indices": [
+    0,
+    3000,
+    6001,
+    9000,
+    12000,
+    15000,
+    18000
+  ],
+  "timeline_times_s": [
+    0.0,
+    60.0,
+    120.02,
+    180.0,
+    240.0,
+    300.0,
+    360.0
+  ],
+  "seed_selection": null,
+  "trajectory_recorded_points": 18001,
+  "trajectory_render_points": 301,
+  "trajectory_smoothing_method": "centered Hann filter on displayed XY",
+  "trajectory_smoothing_seconds": 2.0,
+  "composite_png": "results/stage1_trajectory_360s/trajectory_oblique_left.png",
+  "composite_pdf": "results/stage1_trajectory_360s/trajectory_oblique_left.pdf",
+  "frames_dir": "results/stage1_trajectory_360s/frames_oblique_left"
+}

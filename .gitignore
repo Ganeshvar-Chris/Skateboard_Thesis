@@ -1,0 +1,24 @@
+# Python / tooling
+__pycache__/
+*.py[oc]
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Local mjlab checkout created by scripts/setup_mjlab.sh
+/mjlab/
+
+# Generated figures, videos and reports (tools write here by default)
+/outputs/
+/plots/
+
+# Training output. Only the curated checkpoints/configs that are committed in
+# this repository are tracked (they were added with `git add -f`); new runs
+# written by ./train.sh stay local. Add a new checkpoint deliberately with
+#   git add -f logs/rsl_rl/<experiment>/<run>/model_<iter>.pt
+/logs/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

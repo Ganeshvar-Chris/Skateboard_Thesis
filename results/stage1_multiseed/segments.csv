@@ -1,0 +1,7 @@
+seed,segment,run_dir,start_iter,end_iter,status,notes
+0,0,logs/rsl_rl/k1_skate/2026-05-09_18-29-29,0,20000,complete,Completed before outage; final checkpoint model_19999.pt.
+1,0,logs/rsl_rl/k1_skate/2026-05-10_23-36-54,0,12200,interrupted,Power outage interrupted seed 1 after checkpoint model_12200.pt.
+1,1,logs/rsl_rl/k1_skate/2026-05-12_14-51-51,12200,20000,excluded,Post-outage continuation collapsed immediately; exclude from final quantitative plots.
+1,redo,logs/rsl_rl/k1_skate/2026-05-12_15-02-56,0,9122,interrupted,Windows lock or WSL/Docker stop interrupted clean seed-1 redo after checkpoint model_9000.pt; exclude from main quantitative plots.
+1,redo2,logs/rsl_rl/k1_skate/2026-05-13_14-43-22,0,20000,complete,Clean seed-1 restart from walker warmstart after excluding interrupted redo.
+2,0,logs/rsl_rl/k1_skate/2026-05-14_18-47-48,0,19791,complete_truncated,Training stopped at 19791/20000 iterations with scalar data available through step 19791 and latest checkpoint model_19600.pt; shortfall is 1.0 percent and is included in main plots as effectively complete.

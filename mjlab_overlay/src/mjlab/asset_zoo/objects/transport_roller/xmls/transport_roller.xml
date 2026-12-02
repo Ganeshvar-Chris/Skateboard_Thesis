@@ -1,0 +1,145 @@
+<mujoco model="transport_roller">
+  <!--
+    Transport Roller — 590×390×120 mm, 4.22 kg
+    Birch multiplex board (18 mm) + 4 free-swivel TPE casters (75 mm dia).
+    No metal frame — casters mount directly to underside of board.
+    Coordinate convention: x=forward, y=left, z=up (standard MuJoCo).
+
+    Vertical layout (z from ground):
+      0.000 m  — ground
+      0.0375 m — wheel centres (radius = 37.5 mm)
+      0.1020 m — board bottom / swivel pivot attachment point
+      0.1110 m — board centre  ← root body origin when on ground
+      0.1200 m — board top
+
+    Mass budget (total ≈ 4.22 kg):
+      Board   800 kg/m³ × 4.138e-3 m³  ≈ 3.31 kg
+      4 posts 7800 kg/m³ × 1.26e-5 m³  ≈ 0.10 kg each  → 0.39 kg
+      4 wheels 1200 kg/m³ × 1.10e-4 m³ ≈ 0.13 kg each  → 0.53 kg
+      Total                                              ≈ 4.23 kg
+  -->
+
+  <asset>
+    <material name="birch_wood" rgba="0.83 0.72 0.47 1.0" specular="0.1" shininess="0.2"/>
+    <material name="steel_post" rgba="0.55 0.58 0.62 1.0" specular="0.7" shininess="0.5"/>
+    <material name="grey_tpe"   rgba="0.40 0.40 0.40 1.0" specular="0.1" shininess="0.1"/>
+  </asset>
+
+  <worldbody>
+    <!--
+      Root body: board centre.
+      At init the root body z = 0.111 m → wheel centres land at z = 0.0375 m (touching ground).
+    -->
+    <body name="transport_roller" pos="0 0 0.111">
+      <joint name="roller_root" type="free" limited="false"/>
+
+      <!-- Board: birch multiplex 590 × 390 × 18 mm, density → 3.31 kg.
+           Stiff contact (solimp/solref/priority) prevents the robot foot
+           from penetrating the deck under the ~40 kg landing impulse. -->
+      <geom name="board"
+            type="box" size="0.295 0.195 0.009"
+            condim="3" friction="0.6 0.005 0.0001"
+            solimp="0.99 0.999 0.001"
+            solref="0.004 1"
+            priority="1"
+            density="800"
+            material="birch_wood"/>
+
+      <!--
+        Casters attach to board underside (z = -0.009 from board centre).
+        Wheel body offset = -0.0645 from swivel → wheel centre at z = 0.0375 in world.
+          check: 0.111 + (-0.009) + (-0.0645) = 0.0375 ✓
+        Caster post: cylindrical steel stem from swivel down to wheel centre.
+          half-length = 0.0645/2 ≈ 0.032, centre at z = -0.032 in caster frame.
+        Corner positions: ±0.230 m (front/rear), ±0.140 m (left/right).
+      -->
+
+      <!-- ── Front-Left ─────────────────────────────────────────────── -->
+      <body name="caster_fl" pos="0.230  0.140 -0.009">
+        <joint name="caster_fl_swivel" type="hinge" axis="0 0 1"
+               limited="false" damping="0.005" frictionloss="0.01"/>
+        <geom name="post_fl" type="cylinder" size="0.010 0.032" pos="0 0 -0.032"
+              contype="0" conaffinity="0"
+              density="7800" material="steel_post"/>
+        <body name="wheel_fl" pos="0 0 -0.0645">
+          <joint name="wheel_fl_roll" type="hinge" axis="0 1 0"
+                 limited="false" damping="0.001" frictionloss="0.002"/>
+          <!-- euler="90 0 0" rotates cylinder axis from z → y so wheel rolls in x -->
+          <geom name="wheel_fl_geom"
+                type="cylinder" size="0.0375 0.0125" euler="90 0 0"
+                condim="6"
+                friction="0.8 0.005 0.0001"
+                solimp="0.99 0.999 0.001"
+                solref="0.004 1"
+                priority="1"
+                density="1200" material="grey_tpe"/>
+        </body>
+      </body>
+
+      <!-- ── Front-Right ────────────────────────────────────────────── -->
+      <body name="caster_fr" pos="0.230 -0.140 -0.009">
+        <joint name="caster_fr_swivel" type="hinge" axis="0 0 1"
+               limited="false" damping="0.005" frictionloss="0.01"/>
+        <geom name="post_fr" type="cylinder" size="0.010 0.032" pos="0 0 -0.032"
+              contype="0" conaffinity="0"
+              density="7800" material="steel_post"/>
+        <body name="wheel_fr" pos="0 0 -0.0645">
+          <joint name="wheel_fr_roll" type="hinge" axis="0 1 0"
+                 limited="false" damping="0.001" frictionloss="0.002"/>
+          <geom name="wheel_fr_geom"
+                type="cylinder" size="0.0375 0.0125" euler="90 0 0"
+                condim="6"
+                friction="0.8 0.005 0.0001"
+                solimp="0.99 0.999 0.001"
+                solref="0.004 1"
+                priority="1"
+                density="1200" material="grey_tpe"/>
+        </body>
+      </body>
+
+      <!-- ── Rear-Left ──────────────────────────────────────────────── -->
+      <body name="caster_rl" pos="-0.230  0.140 -0.009">
+        <joint name="caster_rl_swivel" type="hinge" axis="0 0 1"
+               limited="false" damping="0.005" frictionloss="0.01"/>
+        <geom name="post_rl" type="cylinder" size="0.010 0.032" pos="0 0 -0.032"
+              contype="0" conaffinity="0"
+              density="7800" material="steel_post"/>
+        <body name="wheel_rl" pos="0 0 -0.0645">
+          <joint name="wheel_rl_roll" type="hinge" axis="0 1 0"
+                 limited="false" damping="0.001" frictionloss="0.002"/>
+          <geom name="wheel_rl_geom"
+                type="cylinder" size="0.0375 0.0125" euler="90 0 0"
+                condim="6"
+                friction="0.8 0.005 0.0001"
+                solimp="0.99 0.999 0.001"
+                solref="0.004 1"
+                priority="1"
+                density="1200" material="grey_tpe"/>
+        </body>
+      </body>
+
+      <!-- ── Rear-Right ─────────────────────────────────────────────── -->
+      <body name="caster_rr" pos="-0.230 -0.140 -0.009">
+        <joint name="caster_rr_swivel" type="hinge" axis="0 0 1"
+               limited="false" damping="0.005" frictionloss="0.01"/>
+        <geom name="post_rr" type="cylinder" size="0.010 0.032" pos="0 0 -0.032"
+              contype="0" conaffinity="0"
+              density="7800" material="steel_post"/>
+        <body name="wheel_rr" pos="0 0 -0.0645">
+          <joint name="wheel_rr_roll" type="hinge" axis="0 1 0"
+                 limited="false" damping="0.001" frictionloss="0.002"/>
+          <geom name="wheel_rr_geom"
+                type="cylinder" size="0.0375 0.0125" euler="90 0 0"
+                condim="6"
+                friction="0.8 0.005 0.0001"
+                solimp="0.99 0.999 0.001"
+                solref="0.004 1"
+                priority="1"
+                density="1200" material="grey_tpe"/>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+</mujoco>

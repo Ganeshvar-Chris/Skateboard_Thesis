@@ -1,0 +1,58 @@
+{
+  "task_id": "Mjlab-Skate-Flat-Booster-K1",
+  "checkpoint": "logs/rsl_rl/k1_skate/2026-04-26_17-22-19/model_20000.pt",
+  "checkpoint_sha256": "2fd95614e939d59a30a19ac513bf4cedcde5f777b7d77107af4f01a06ad6f993",
+  "seed": 9,
+  "command_speed_mps": 0.4,
+  "requested_duration_s": 360.0,
+  "actual_duration_s": 360.0,
+  "step_dt_s": 0.02,
+  "num_states": 18001,
+  "termination_step": null,
+  "termination_log": {},
+  "terminations_disabled": false,
+  "failure_terminations_enabled": true,
+  "termination_mode": "failure_only",
+  "robot_position_definition": "robot root link (K1 Trunk), used as pelvis proxy",
+  "start_pelvis_xyz_m": [
+    -0.029999999329447746,
+    0.14000000059604645,
+    0.550000011920929
+  ],
+  "end_pelvis_xyz_m": [
+    2.882490396499634,
+    0.0096972044557333,
+    0.5397407412528992
+  ],
+  "net_xy_displacement_m": [
+    2.9124903678894043,
+    -0.1303028017282486
+  ],
+  "net_xy_distance_m": 2.9154038429260254,
+  "xy_path_length_m": 9.593405723571777,
+  "start_board_xyz_m": [
+    0.0,
+    0.0,
+    0.11100000143051147
+  ],
+  "end_board_xyz_m": [
+    2.745468854904175,
+    -0.06684993952512741,
+    0.11099720746278763
+  ],
+  "net_board_xy_displacement_m": [
+    2.745468854904175,
+    -0.06684993952512741
+  ],
+  "net_board_xy_distance_m": 2.7462825775146484,
+  "max_board_xy_distance_m": 2.7465217113494873,
+  "max_board_xy_distance_time_s": 359.96,
+  "max_board_forward_displacement_m": 2.745708703994751,
+  "board_xy_path_length_m": 7.022144317626953,
+  "states_with_any_foot_on_board": 16460,
+  "states_with_both_feet_on_board": 0,
+  "any_foot_on_board_rate": 0.9143936447975113,
+  "final_any_foot_on_board": true,
+  "snapshot_contact_rule": "at least one foot has measured board contact",
+  "reproducibility_note": "Camera variants are exact because they replay this cached state array. The initial simulation is seeded, but MuJoCo Warp does not guarantee bitwise determinism across all software/hardware versions."
+}

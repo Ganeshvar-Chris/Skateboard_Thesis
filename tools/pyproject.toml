@@ -1,0 +1,13 @@
+[project]
+name = "tools"
+version = "0.1.0"
+description = "Analysis, plotting and checkpoint utilities for the K1 skateboarding project"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "pandas>=3.0.2",
+    "seaborn>=0.13.2",
+    "setuptools>=80.0.0,<81",
+    "tbparse>=0.0.9",
+    "tensorboard>=2.20.0",
+]
