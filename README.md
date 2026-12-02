@@ -15,7 +15,7 @@ tried and what failed.
 
 > MSc Artificial Intelligence thesis project, Vrije Universiteit Amsterdam (2026).
 > Accepted at IEEE-RAS Humanoids 2026 as *Reference-Free Humanoid Skateboarding
-> via Termination-Shaped Reinforcement Learning*. See [Citation](#citation).
+> via Termination-Shaped Reinforcement Learning*.
 
 <p align="center">
   <img src="media/push_cycle_sideview.png" width="100%" alt="One push cycle of the learned policy: load, push, toe-off, lift, reposition, re-contact"><br>
@@ -44,7 +44,6 @@ Video: [`media/k1_skate_rollout_1080p.mp4`](media/k1_skate_rollout_1080p.mp4)
 - [Method in one page](#method-in-one-page)
 - [Known issues and gotchas](#known-issues-and-gotchas)
 - [Where to go next](#where-to-go-next)
-- [Citation](#citation)
 - [Third-party components](#third-party-components)
 
 Further documentation:
@@ -424,22 +423,6 @@ In order of expected value (details in
    `booster_deploy` task and system identification first.
 
 ---
-
-## Citation
-
-If this repository is useful for your work, please consider citing the paper:
-
-```bibtex
-@inproceedings{soenessardien2026k1skate,
-  title     = {Reference-Free Humanoid Skateboarding via Termination-Shaped Reinforcement Learning},
-  author    = {Soenessardien, Ganeshvar and Przystupa, Michael and Luck, Kevin},
-  booktitle = {IEEE-RAS International Conference on Humanoid Robots (Humanoids)},
-  year      = {2026}
-}
-```
-
-The work was carried out as an MSc Artificial Intelligence thesis project at
-Vrije Universiteit Amsterdam (2026).
 
 ## Third-party components
 
